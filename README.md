@@ -1,6 +1,6 @@
-# LW013-SB iOS SDK & UI Guide (Swift)
+# LW012-CT iOS SDK & UI Guide (Swift)
 
-* This package only supports devices based on LW013-SB.
+* This package only supports devices based on LW012-CT.
 * It is the Swift version of the Objective-C module `MKLoRaWAN-AE`, and contains **both the SDK layer and the UI layer**.
 
 ## Contents
@@ -25,7 +25,7 @@
 
 ## Scanning Stage
 
-In this stage, `MKAESwiftCentralManager` will scan and analyze the advertisement data of LW013-SB devices.
+In this stage, `MKAESwiftCentralManager` will scan and analyze the advertisement data of LW012-CT devices.
 
 Each scanned device is reported as a dictionary:
 
@@ -33,7 +33,7 @@ Each scanned device is reported as a dictionary:
 [
     "rssi": -55,                        // Int, RSSI
     "peripheral": CBPeripheral,         // the peripheral, use it to connect
-    "deviceName": "LW013-SB",           // String, local name
+    "deviceName": "LW012-CT",           // String, local name
     "deviceType": "00",                 // String, "00": LR1110, "10": L76
     "txPower": -55,                     // Int (dBm), may be "" if not advertised
     "voltage": "3.333",                 // String, V
@@ -68,7 +68,7 @@ Swift Package Manager
 `MKLoRaWANAESwift` is available through Swift Package Manager. Add the following line to your `Package.swift` dependencies:
 
 ```swift
-.package(url: "https://github.com/MOKO-iOS-Base-Library/MKLoRaWANSwift-AD.git", branch: "main")
+.package(url: "https://github.com/MOKO-iOS-Base-Library/MKLoRaWANSwift-AE.git", branch: "main")
 ```
 
 Or add it via Xcode: File → Add Package Dependencies... and enter the repository URL.
@@ -217,7 +217,7 @@ extension ViewController: MKAESwiftCentralManagerLogDelegate {
 All read interfaces are declared in `MKAESwiftInterface+Read.swift`. Every interface uses the same callback style:
 
 ```swift
-MKAESwiftInterface.ad_readDeviceModel(sucBlock: { returnData in
+MKAESwiftInterface.ae_readDeviceModel(sucBlock: { returnData in
     if let result = returnData as? [String: Any],
        let data = result["result"] as? [String: Any] {
         print(data)
@@ -229,12 +229,12 @@ MKAESwiftInterface.ad_readDeviceModel(sucBlock: { returnData in
 
 ```swift
 // Read the mac address: {"macAddress": "AA:BB:CC:DD:EE:FF"}
-MKAESwiftInterface.ad_readMacAddress(sucBlock: { returnData in
+MKAESwiftInterface.ae_readMacAddress(sucBlock: { returnData in
 }, failedBlock: { error in
 })
 
 // Read the alarm reporting data logic by alarm type
-MKAESwiftInterface.ad_readAlarmReportingDataLogic(.type1, sucBlock: { returnData in
+MKAESwiftInterface.ae_readAlarmReportingDataLogic(.type1, sucBlock: { returnData in
 }, failedBlock: { error in
 })
 ```
@@ -255,13 +255,13 @@ Read interfaces are grouped as follows (the full list and the returned dictionar
 All configuration interfaces are declared in `MKAESwiftInterface+Config.swift`:
 
 ```swift
-MKAESwiftInterface.ad_configDeviceName("LW013-SB", sucBlock: {
+MKAESwiftInterface.ae_configDeviceName("LW012-CT", sucBlock: {
     // success
 }, failedBlock: { error in
     // failure
 })
 
-MKAESwiftInterface.ad_configLorawanRegion(.eu868, sucBlock: {
+MKAESwiftInterface.ae_configLorawanRegion(.eu868, sucBlock: {
 }, failedBlock: { error in
 })
 ```
@@ -358,7 +358,7 @@ When no implementation is injected, the LoRa settings page works in "not logged 
 | `MKADInterface` / `MKADInterface+MKADConfig` | `MKAESwiftInterface` / `MKAESwiftInterface+Config` |
 | `MKADXxxController` / `Model` / `Cell` | `MKAESwiftXxxController` / `Model` / `Cell` |
 | `protocol` property of a controller | `pageProtocol` |
-| `LOADICON(@"MKLoRaWAN-AE", ..., @"ad_xxxIcon.png")` | `MKAESwiftResource.icon(name: "ad_xxxIcon")` |
+| `LOADICON(@"MKLoRaWAN-AE", ..., @"ae_xxxIcon.png")` | `MKAESwiftResource.icon(name: "ae_xxxIcon")` |
 | `CTMediator` target `Target_LoRaWANAD_Module` | `MKAESwiftModuleRouter` |
 | `MKADTabBarController.delegate` | `MKAESwiftTabBarController.adDelegate` |
 | `MKIoTDM_iOS` | `MKAESwiftCloudService` injection point |
@@ -371,4 +371,4 @@ When no implementation is injected, the LoRa settings page works in "not logged 
 
 * First Swift release, converted from the Objective-C module `MKLoRaWAN-AE`.
 * SDK layer: 121 interfaces, 78 read operations and 74 configuration branches.
-* UI layer: scan page, tab bar page and all AD specific settings pages.
+* UI layer: scan page, tab bar page and all AE specific settings pages.
