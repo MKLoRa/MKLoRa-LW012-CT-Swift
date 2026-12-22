@@ -1,5 +1,5 @@
 {
-  "originHash" : "d56e169176c60ccc1f8271fa8ffadcbb0806f6d254155713069b3abde549f12e",
+  "originHash" : "5e77e3ffb864d6cf5fd500b828e52dd294c97e31645d2913a52e25cbbaeaa320",
   "pins" : [
     {
       "identity" : "ios-ble-library",
@@ -78,8 +78,8 @@
       "kind" : "remoteSourceControl",
       "location" : "https://github.com/MOKO-iOS-Base-Library/MKLoRaSwiftCommonModule.git",
       "state" : {
-        "revision" : "990e058673f2807daaa4baf6a23a218cac02e9a7",
-        "version" : "1.0.0"
+        "revision" : "5582d96e4136b58cddc1d8ccaba2e2c57186ac70",
+        "version" : "1.0.1"
       }
     },
     {
@@ -130,7 +130,7 @@
     {
       "identity" : "zipfoundation",
       "kind" : "remoteSourceControl",
-      "location" : "https://github.com/weichsel/ZIPFoundation",
+      "location" : "https://github.com/weichsel/ZIPFoundation.git",
       "state" : {
         "revision" : "22787ffb59de99e5dc1fbfe80b19c97a904ad48d",
         "version" : "0.9.20"
