@@ -1,7 +1,6 @@
 # LW012-CT iOS SDK & UI Guide (Swift)
 
 * This package only supports devices based on LW012-CT.
-* It is the Swift version of the Objective-C module `MKLoRaWAN-AE`, and contains **both the SDK layer and the UI layer**.
 
 ## Contents
 
@@ -95,7 +94,7 @@ Add the bluetooth usage description to your `Info.plist`:
 | `MKSwiftCustomUI` | Base view controller, base table view, cells, alert, picker, HUD |
 | `MKLoRaSwiftCommonModule` | Shared LoRa pages (LoRa, LoRa settings, BLE settings, device info, debugger, OTA, about) |
 | `SnapKit` | Auto layout |
-| `IQKeyboardManagerSwift` | Keyboard avoiding (replaces `MLInputDodger`) |
+| `IQKeyboardManagerSwift` | Keyboard avoiding |
 
 ## Start Developing (SDK)
 
@@ -270,7 +269,7 @@ MKAESwiftInterface.ae_configLorawanRegion(.eu868, sucBlock: {
 
 ### Entry point
 
-`MKAESwiftModuleRouter` replaces the Objective-C `CTMediator` target:
+`MKAESwiftModuleRouter` is the entry point of the built-in UI layer:
 
 ```swift
 // Scan page (the root page of the module)
@@ -332,8 +331,7 @@ this package (`MKAESwiftLoRaPageModel`, `MKAESwiftLoRaSettingModel`, `MKAESwiftL
 
 ### Cloud service (MOKO IoT DM)
 
-The Objective-C module depends on `MKIoTDM_iOS` for login and for creating devices on the cloud.
-The Swift package does not bundle that module; instead the capability is injected:
+The package does not bundle a cloud SDK; the capability is injected:
 
 ```swift
 MKAESwiftCloudService.shared.service = MyCloudService()
@@ -346,29 +344,13 @@ When no implementation is injected, the LoRa settings page works in "not logged 
 
 ### Keyboard handling
 
-`MLInputDodger` is replaced by `IQKeyboardManagerSwift`. Pages that contain text fields call
+Pages that contain text fields call
 `MKLoRaSwiftKeyboardManager.registerDodgeView(view)` in `viewDidLoad`, the same way as
 `MKLoRaSwiftCommonModule`.
-
-## Migration notes (Objective-C → Swift)
-
-| Objective-C | Swift |
-| --- | --- |
-| `MKADCentralManager` | `MKAESwiftCentralManager` |
-| `MKADInterface` / `MKADInterface+MKADConfig` | `MKAESwiftInterface` / `MKAESwiftInterface+Config` |
-| `MKADXxxController` / `Model` / `Cell` | `MKAESwiftXxxController` / `Model` / `Cell` |
-| `protocol` property of a controller | `pageProtocol` |
-| `LOADICON(@"MKLoRaWAN-AE", ..., @"ae_xxxIcon.png")` | `MKAESwiftResource.icon(name: "ae_xxxIcon")` |
-| `CTMediator` target `Target_LoRaWANAD_Module` | `MKAESwiftModuleRouter` |
-| `MKADTabBarController.delegate` | `MKAESwiftTabBarController.adDelegate` |
-| `MKIoTDM_iOS` | `MKAESwiftCloudService` injection point |
-| `MLInputDodger` | `IQKeyboardManagerSwift` |
-| Masonry | SnapKit |
 
 ## Changelog
 
 ### 1.0.0
 
-* First Swift release, converted from the Objective-C module `MKLoRaWAN-AE`.
 * SDK layer: 121 interfaces, 78 read operations and 74 configuration branches.
 * UI layer: scan page, tab bar page and all AE specific settings pages.
